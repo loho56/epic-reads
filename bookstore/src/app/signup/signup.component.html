@@ -1,0 +1,45 @@
+<div class="signup">
+  <form class="form" (ngSubmit)="signup()">
+    <p id="heading">Create an Account</p>
+    
+    <div class="field">
+      <i class="fas fa-user input-icon"></i>
+      <input [(ngModel)]="username" name="username" autocomplete="off" placeholder="Username" class="input-field" type="text" required>
+    </div>
+    
+    <div class="field">
+      <i class="fas fa-envelope input-icon"></i>
+      <input [(ngModel)]="email" name="email" autocomplete="off" placeholder="Email" class="input-field" type="text" required>
+    </div>
+
+    <div class="field">
+      <i class="fas fa-lock input-icon"></i>
+      <input [(ngModel)]="password" name="password" placeholder="Password" class="input-field" [type]="passwordVisible ? 'text' : 'password'" required>
+      <span (click)="togglePasswordVisibility()" class="toggle-password">
+        <i [class]="passwordVisible ? 'fas fa-eye' : 'fas fa-eye-slash'"></i>
+      </span>
+    </div>
+
+    <div class="field">
+      <i class="fas fa-lock input-icon"></i>
+      <input [(ngModel)]="confirmPassword" name="confirmPassword" placeholder="Confirm Password" class="input-field" [type]="confirmPasswordVisible ? 'text' : 'password'" required>
+      <span (click)="toggleConfirmPasswordVisibility()" class="toggle-password">
+        <i [class]="confirmPasswordVisible ? 'fas fa-eye' : 'fas fa-eye-slash'"></i>
+      </span>
+    </div>
+  
+    <div *ngIf="errorMessage" class="error-message">
+      {{ errorMessage }}
+    </div>
+    
+  
+    <div class="btn">
+      <button type="submit" class="button1">Create Account</button>
+    </div>
+
+    <span class="already-have-account">
+      <span>Already have an account?</span>
+      <a routerLink="/login">Login</a>
+    </span>
+  </form>
+</div>

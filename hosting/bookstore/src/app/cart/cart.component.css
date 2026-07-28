@@ -1,0 +1,36 @@
+.cart-container {
+    background-color: #f3eefb; /* Very light purple */
+    color: #333; /* Dark gray for better readability */
+    padding: 20px;
+    border-radius: 10px;
+  }
+  
+  .cart-item {
+    background: white; /* Keep items on a clean white card */
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #ddd; /* Light border for separation */
+  }
+  
+  .cart-summary {
+    background: white;
+    border: 1px solid #ddd;
+    color: #333;
+  }
+  
+  .btn-warning, .btn-danger, .btn-primary {
+    background-color: #a27db5; /* Muted purple */
+    border: none;
+    color: white;
+  }
+  
+  .btn-warning:hover, .btn-danger:hover, .btn-primary:hover {
+    background-color: #8c6a98; /* Slightly darker on hover */
+  }
+  
+  input[type="number"] {
+    background-color: white;
+    color: black;
+    border: 1px solid #ccc;
+  }
+  

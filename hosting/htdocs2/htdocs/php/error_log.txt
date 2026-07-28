@@ -1,0 +1,54 @@
+[29-Jan-2025 14:41:21 UTC] PHP Warning:  Trying to access array offset on value of type null in C:\laragon\www\project\get_order_products.php on line 24
+[29-Jan-2025 14:41:21 UTC] PHP Warning:  foreach() argument must be of type array|object, null given in C:\laragon\www\project\get_order_products.php on line 30
+[29-Jan-2025 14:41:21 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'projet.collections' doesn't exist in C:\laragon\www\project\get_order_products.php:54
+Stack trace:
+#0 C:\laragon\www\project\get_order_products.php(54): mysqli->query('SELECT collecti...')
+#1 {main}
+  thrown in C:\laragon\www\project\get_order_products.php on line 54
+[29-Jan-2025 14:42:16 UTC] PHP Warning:  Trying to access array offset on value of type null in C:\laragon\www\project\get_order_products.php on line 24
+[29-Jan-2025 14:42:16 UTC] PHP Warning:  foreach() argument must be of type array|object, null given in C:\laragon\www\project\get_order_products.php on line 30
+[29-Jan-2025 14:42:16 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'projet.collections' doesn't exist in C:\laragon\www\project\get_order_products.php:54
+Stack trace:
+#0 C:\laragon\www\project\get_order_products.php(54): mysqli->query('SELECT collecti...')
+#1 {main}
+  thrown in C:\laragon\www\project\get_order_products.php on line 54
+[29-Jan-2025 14:43:26 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'projet.collections' doesn't exist in C:\laragon\www\project\get_order_products.php:57
+Stack trace:
+#0 C:\laragon\www\project\get_order_products.php(57): mysqli->query('SELECT collecti...')
+#1 {main}
+  thrown in C:\laragon\www\project\get_order_products.php on line 57
+[29-Jan-2025 14:47:38 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'projet.collections' doesn't exist in C:\laragon\www\project\get_order_products.php:57
+Stack trace:
+#0 C:\laragon\www\project\get_order_products.php(57): mysqli->query('SELECT collecti...')
+#1 {main}
+  thrown in C:\laragon\www\project\get_order_products.php on line 57
+[29-Jan-2025 14:48:47 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'projet.collections' doesn't exist in C:\laragon\www\project\get_order_products.php:57
+Stack trace:
+#0 C:\laragon\www\project\get_order_products.php(57): mysqli->query('SELECT collecti...')
+#1 {main}
+  thrown in C:\laragon\www\project\get_order_products.php on line 57
+[30-Jan-2025 16:25:41 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ',3)' at line 1 in C:\laragon\www\project\get_order_products.php:47
+Stack trace:
+#0 C:\laragon\www\project\get_order_products.php(47): mysqli->query('SELECT book_id,...')
+#1 {main}
+  thrown in C:\laragon\www\project\get_order_products.php on line 47
+[30-Jan-2025 16:32:10 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ',4)' at line 1 in C:\laragon\www\project\get_order_products.php:47
+Stack trace:
+#0 C:\laragon\www\project\get_order_products.php(47): mysqli->query('SELECT book_id,...')
+#1 {main}
+  thrown in C:\laragon\www\project\get_order_products.php on line 47
+[30-Jan-2025 16:33:44 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ')' at line 1 in C:\laragon\www\project\get_order_products.php:47
+Stack trace:
+#0 C:\laragon\www\project\get_order_products.php(47): mysqli->query('SELECT book_id,...')
+#1 {main}
+  thrown in C:\laragon\www\project\get_order_products.php on line 47
+[30-Jan-2025 16:37:51 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ',4)' at line 1 in C:\laragon\www\project\get_order_products.php:47
+Stack trace:
+#0 C:\laragon\www\project\get_order_products.php(47): mysqli->query('SELECT book_id,...')
+#1 {main}
+  thrown in C:\laragon\www\project\get_order_products.php on line 47
+[30-Jan-2025 16:42:16 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ')' at line 1 in C:\laragon\www\project\get_order_products.php:47
+Stack trace:
+#0 C:\laragon\www\project\get_order_products.php(47): mysqli->query('SELECT book_id,...')
+#1 {main}
+  thrown in C:\laragon\www\project\get_order_products.php on line 47

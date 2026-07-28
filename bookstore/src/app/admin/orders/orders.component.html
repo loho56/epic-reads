@@ -1,0 +1,77 @@
+<div class="orders">
+  <h2 class="text-center text-white bg-purple p-3">Admin Orders Dashboard</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Order #</th>
+        <th>Date</th>
+        <th>Total</th>
+        <th>Status</th>
+        <th>Location</th>
+        <th>Products</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let order of allOrders">
+        <td>{{ order.command_number }}</td>
+        <td>{{ order.order_date }}</td>
+        <td>{{ order.total_price }} dt</td>
+        <td>
+          <select [(ngModel)]="order.status" (change)="updateOrderStatus(order)">
+            <option value="confirming">Confirming</option>
+            <option value="processing">Processing</option>
+            <option value="canceled">Canceled</option>
+            <option value="delivering">Delivering</option>
+            <option value="delivered">Delivered</option>
+          </select>
+        </td>
+        <td>
+          <button class="btn btn-info" (click)="showLocation(order)">Show Location</button>
+        </td>
+        <td>
+          <button class="btn btn-primary" (click)="viewOrder(order)">Show Products</button>
+        </td>
+      </tr>
+      <tr *ngIf="!allOrders || allOrders.length === 0">
+        <td colspan="6">No orders found.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="locationDetails" class="modal">
+    <div class="modal-content">
+      <h3 class="lochead">Location Details</h3>
+      <p><strong>Name:</strong> {{ locationDetails.first_name }} {{ locationDetails.last_name }}</p>
+      <p><strong>State:</strong> {{ locationDetails.state }}</p>
+      <p><strong>City:</strong> {{ locationDetails.city }}</p>
+      <p><strong>Street:</strong> {{ locationDetails.address }}</p>
+      <button class="btn btn-secondary" (click)="locationDetails = null">Close</button>
+    </div>
+  </div>
+
+  <div *ngIf="currentSection === 'orderDetails'" class="modal">
+    <div class="modal-content">
+      <h3>Order #{{ selectedOrder.command_number }}</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Total Price</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of orderDetails">
+            <td>{{ item.title }}</td>
+            <td>{{ item.price }} dt</td>
+            <td>{{ item.quantity }}</td>
+            <td>{{ item.totalPrice }} dt</td>
+          </tr>
+        </tbody>
+      </table>
+      <h3>Total Price: {{ selectedOrder.total_price }} dt</h3>
+      <button class="btn btn-secondary" (click)="currentSection = 'orders'">Close</button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,74 @@
+<?php
+header("Access-Control-Allow-Origin: https://epicreads.free.nf");
+header("Access-Control-Allow-Methods: GET, POST, OPTIONS");
+header("Access-Control-Allow-Headers: Content-Type, Authorization, X-Requested-With");
+header("Content-Type: application/json; charset=UTF-8");
+
+define('SECURE_ACCESS', true);
+include 'secure/config.php';
+
+if ($_SERVER['REQUEST_METHOD'] == 'OPTIONS') {
+    exit(0);
+}
+
+$conn = new mysqli($servername, $username, $password, $dbname);
+if ($conn->connect_error) {
+    die(json_encode(["success" => false, "message" => "Database connection failed."]));
+}
+
+$data = json_decode(file_get_contents("php://input"), true);
+
+if (!isset($data['username'], $data['email'], $data['password'], $data['role'])) {
+    echo json_encode(["success" => false, "message" => "Invalid input."]);
+    exit();
+}
+
+$username = htmlspecialchars($data['username'], ENT_QUOTES, 'UTF-8');
+$email = htmlspecialchars($data['email'], ENT_QUOTES, 'UTF-8');
+$password = $data['password'];
+$role = $data['role'];
+
+$query = "SELECT * FROM users WHERE user_name = ? OR email = ?";
+$stmt = $conn->prepare($query);
+$stmt->bind_param("ss", $username, $email);
+$stmt->execute();
+$result = $stmt->get_result();
+
+if ($result->num_rows > 0) {
+    $row = $result->fetch_assoc();
+    if ($row['user_name'] === $username) {
+        echo json_encode(["success" => false, "message" => "Username is already in use."]);
+    } elseif ($row['email'] === $email) {
+        echo json_encode(["success" => false, "message" => "Email is already registered."]);
+    }
+    exit();
+}
+
+$verification_token = bin2hex(random_bytes(16));
+$hashedPassword = password_hash($password, PASSWORD_BCRYPT);
+
+$insertQuery = "INSERT INTO users (user_name, email, password, role, verification_token) VALUES (?, ?, ?, ?, ?)";
+$insertStmt = $conn->prepare($insertQuery);
+$insertStmt->bind_param("sssss", $username, $email, $hashedPassword, $role, $verification_token);
+
+if ($insertStmt->execute()) {
+    $user_id = $conn->insert_id;
+    $verification_url = "https://epicreads.free.nf/php/verify.php?token=$verification_token";
+
+    require 'send_verification_email.php';
+
+    $emailResponse = sendVerificationEmail($conn, $user_id, $verification_url);
+
+    echo json_encode([
+        "success" => $emailResponse,
+        "message" => $emailResponse ? "Signup successful, please check your email to verify your account." : "Error occurred while sending the verification email.",
+        "user_id" => $user_id
+    ]);
+} else {
+    echo json_encode(["success" => false, "message" => "Error occurred while creating the account."]);
+}
+
+$insertStmt->close();
+$stmt->close();
+$conn->close();
+?>

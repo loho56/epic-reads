@@ -1,0 +1,10 @@
+<div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+
+<div class="collections-container" *ngIf="collections.length > 0">
+  <div class="collection" *ngFor="let collection of collections" (click)="viewBooks(collection)">
+    <h3>{{ collection.collection_name }}</h3>
+    <img [src]="collection.image_url" class="card-img-top" alt="{{ collection.collection_name }}" height="450px" />
+    <p>Price: ${{ collection.price }}</p>
+    <button class="btn btn-primary" (click)="addToCart(collection); $event.stopPropagation()">Add Collection to Cart</button>
+  </div>
+</div>

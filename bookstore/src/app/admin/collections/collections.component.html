@@ -1,0 +1,133 @@
+<div class="container">
+    <h2 class="text-center text-white bg-purple p-3">Admin Collection Dashboard</h2>
+  
+    <div class="text-center mb-3">
+      <button (click)="startAddCollection()" class="btn btn-secondary">Add Collection</button>
+    </div>
+  
+    <div class="collection-form" *ngIf="showAddForm">
+      <h3>Add Collection</h3>
+      <form [formGroup]="collectionForm">
+        <input formControlName="collection_name" placeholder="Collection Name" class="form-control mb-2" />
+  
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <span>Selected Books: {{ selectedBooks.length }}</span>
+          <button type="button" (click)="openBookModal()" class="btn btn-secondary">
+            Add Products
+          </button>
+        </div>
+  
+        <div *ngIf="selectedBooks.length > 0" class="mb-2">
+          <h5>Selected Products:</h5>
+          <div class="row">
+            <div *ngFor="let book of selectedBooks" class="col-2 mb-2">
+              <img [src]="book.image_url" alt="{{ book.title }}" width="50" /> {{ book.title }} - {{ book.price }} dt
+            </div>
+          </div>
+        </div>
+        <input formControlName="image_url" type="text" placeholder="Image URL" class="form-control mb-2" />
+        <input formControlName="price" type="number" placeholder="Total Price" class="form-control mb-2" readonly />
+  
+        <div class="d-flex gap-2">
+          <button (click)="addCollection()" class="btn btn-success" [disabled]="!collectionForm.valid">
+            Submit
+          </button>
+          <button (click)="cancelForm()" class="btn btn-secondary">Cancel</button>
+        </div>
+      </form>
+    </div>
+  
+    <div class="collection-form" *ngIf="showEditForm">
+      <h3>Edit Collection</h3>
+      <form [formGroup]="collectionForm">
+        <input formControlName="collection_name" placeholder="Collection Name" class="form-control mb-2" />
+  
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <span>Selected Books: {{ selectedBooks.length }}</span>
+          <button type="button" (click)="openBookModal()" class="btn btn-secondary">
+            Edit Products
+          </button>
+        </div>
+  
+        <div *ngIf="selectedBooks.length > 0" class="mb-2">
+          <h5>Selected Products:</h5>
+          <div class="row">
+            <div *ngFor="let book of selectedBooks" class="col-2 mb-2">
+              <img [src]="book.image_url" alt="{{ book.title }}" width="50" /> {{ book.title }} - {{ book.price }} dt
+            </div>
+          </div>
+        </div>
+        <input formControlName="image_url" type="text" placeholder="Image URL" class="form-control mb-2" />
+        <input formControlName="price" type="number" placeholder="Total Price" class="form-control mb-2" readonly />
+  
+        <div class="d-flex gap-2">
+          <button (click)="editCollection()" class="btn btn-success" [disabled]="!collectionForm.valid">
+            Submit
+          </button>
+          <button (click)="cancelForm()" class="btn btn-secondary">Cancel</button>
+        </div>
+      </form>
+    </div>
+  
+    <div class="modal" *ngIf="showBookModal">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Select Books</h5>
+            <button type="button" class="btn-close" (click)="closeBookModal()"></button>
+          </div>
+          <div class="modal-body">
+            <ul class="list-group">
+              <li
+                *ngFor="let book of books"
+                class="list-group-item d-flex align-items-center"
+                (click)="toggleBookSelection(book)"
+              >
+                <input
+                  type="checkbox"
+                  [checked]="isBookSelected(book)"
+                  (change)="toggleBookSelection(book)"
+                  (click)="$event.stopPropagation()"
+                />
+                <img [src]="book.image_url" alt="{{ book.title }}" width="50" class="ms-2 me-2" />
+                {{ book.title }} - {{ book.price }} dt
+              </li>
+            </ul>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-primary" (click)="closeBookModal()">Done</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+  
+    <!-- Collection List -->
+    <div class="collection-list">
+      <table class="table table-bordered">
+        <thead class="thead-purple">
+          <tr>
+            <th>Collection Name</th>
+            <th>Products</th>
+            <th>Price</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let collection of collections">
+            <td>
+                <img [src]="collection.image_url" alt="Collection Image" width="50" />
+                {{ collection.collection_name }}
+            </td>
+            <td>{{ collection.products }}</td>
+            <td>{{ collection.price }} dt</td>
+            <td>
+                <button (click)="startEditCollection(collection.collection_id)" class="btn btn-info">Edit</button>
+                <button (click)="deleteCollection(collection.collection_id)" class="btn btn-danger">Delete</button>
+            </td>
+        </tr>        
+        </tbody>
+      </table>
+    </div>
+  </div>
+  

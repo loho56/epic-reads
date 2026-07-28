@@ -1,0 +1,41 @@
+<div class="card-container" style="display: flex; flex-direction: column; gap: 2rem;">
+  <div *ngIf="collections.length > 0" class="collections-container">
+    <h2>Featured Collections</h2>
+    <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+      <div *ngFor="let collection of collections" class="card" style="width: 18rem;" (click)="viewBooks(collection)">
+        <img [src]="collection.image_url" class="card-img-top-col" alt="{{ collection.collection_name }}" height="250px">
+        <div class="card-body-col">
+          <h5 class="card-title">{{ collection.collection_name }}</h5>
+          <p class="card-text">Price: ${{ collection.price }}</p>
+          <button 
+            class="btn btn-primary" 
+            (click)="addToCart(collection, true); $event.stopPropagation()">
+            Add to Cart
+          </button>
+        </div>
+      </div>
+    </div>
+    <button class="btn btn-secondary" (click)="goToAllcollections()">See All Collections</button>
+  </div>
+  
+  <div *ngFor="let genre of genres" class="genre-section">
+    <h2>{{ genre }}</h2>
+    <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+      <div *ngFor="let product of productsByGenre[genre]" class="card" style="width: 18rem;" (click)="goToItemDetails(product.book_id)">
+        <img [src]="product.image_url" class="card-img-top" alt="{{ product.title }}" height="450px">
+        <div class="card-body">
+          <h5 class="card-title">{{ product.title }}</h5>
+          <p class="card-text">{{ product.author }}</p>
+          <p class="card-text">{{ product.price }} dt</p>
+          <button
+            class="btn btn-primary" 
+            (click)="addToCart(product, false); $event.stopPropagation()">
+            Add to Cart
+          </button>
+        </div>
+      </div>
+    </div>
+    <button class="btn btn-primary" (click)="goToAllItems(genre)">See All {{ genre }}</button>
+  </div>
+  <button class="btn btn-secondary" (click)="goToAllItems()">See All Books</button>
+</div>

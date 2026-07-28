@@ -1,0 +1,129 @@
+/* Modal Styling */
+.modal {
+  display: block;
+  background-color: rgba(0, 0, 0, 0.7); /* Ensure modal is not hidden */
+}
+
+/* Collection Form Styling */
+.collection-form {
+  background-color: #f3e5f5; /* Same light purple background */
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+}
+
+.collection-form h3 {
+  color: #6a1b9a; /* Purple title */
+  font-weight: bold;
+}
+
+/* Adjust the selected collections display in rows */
+/* Flexbox Layout to ensure books are displayed next to each other */
+.row {
+  display: flex;
+  flex-wrap: wrap; /* Allow items to wrap if needed */
+  gap: 20px; /* Space between items */
+  justify-content: flex-start; /* Align items at the start */
+}
+
+/* Ensure each book takes up 16.66% of the row (6 items per row) */
+.col-2 {
+  flex: 1 1 16.66%; /* Flex-grow, flex-shrink, and flex-basis */
+  max-width: 16.66%; /* Prevent from growing too large */
+  box-sizing: border-box; /* Prevent padding from affecting size */
+  padding: 5px;
+  display: flex;
+  justify-content: center; /* Center the content in each column */
+}
+
+/* Adjust image to fit inside the column */
+.col-2 img {
+  max-width: 100%;
+  height: auto;
+}
+
+
+/* Table Styling */
+.collection-list .table {
+  border: 2px solid #6a1b9a; /* Purple border */
+}
+
+.collection-list thead {
+  background-color: #6a1b9a; /* Purple background */
+  color: white;
+}
+
+.collection-list tbody tr:nth-child(even) {
+  background-color: #f3e5f5; /* Light purple for even rows */
+}
+
+.collection-list tbody tr:nth-child(odd) {
+  background-color: #e1bee7; /* Slightly darker purple for odd rows */
+}
+
+.collection-list tbody td {
+  border: 1px solid #6a1b9a; /* Purple borders */
+}
+
+.collection-list .btn {
+  margin-right: 10px;
+}
+
+/* Disabled Button Styling */
+.btn[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Background Color for Purple Theme */
+.bg-purple {
+  background-color: #6a1b9a; /* Same purple background */
+  color: white;
+}
+
+.collection-form .btn,
+.collection-list .btn {
+  background-color: #6a1b9a; /* Purple buttons */
+  color: white;
+}
+
+.collection-form .btn:hover,
+.collection-list .btn:hover {
+  background-color: #9c4dcc; /* Lighter purple for hover */
+}
+
+.collection-form .btn-secondary,
+.collection-list .btn-secondary {
+  background-color: #6a1b9a; /* Lighter shade for secondary buttons */
+}
+
+.collection-form .btn-secondary:hover,
+.collection-list .btn-secondary:hover {
+  background-color: #9c4dcc; /* Hover effect for secondary button */
+}
+
+.collection-form input,
+.collection-list input {
+  border: 1px solid #6a1b9a; /* Purple border for inputs */
+}
+
+.collection-form input:focus,
+.collection-list input:focus {
+  border-color: #9c4dcc; /* Lighter purple border on focus */
+}
+
+/* Adjust layout for the selected books section */
+.collection-form .row {
+  justify-content: space-between;
+}
+
+.collection-form .col-2 {
+  text-align: center;
+}
+.btn-secondary {
+  background-color: #6a1b9a; /* Lighter shade for secondary buttons */
+}
+.btn-secondary:hover {
+  background-color: #9c4dcc; /* Hover effect for secondary button */
+}

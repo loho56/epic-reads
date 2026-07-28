@@ -1,0 +1,140 @@
+<div class="container">
+  <div class="filter-container">
+    <h3>Filter</h3>
+
+    <div class="filter-section">
+      <h5>Sort by</h5>
+      <select [(ngModel)]="selectedFilter" (change)="selectFilter(selectedFilter)">
+        <option value="featured">Featured</option>
+        <option value="price_asc">Price: Low to High</option>
+        <option value="price_desc">Price: High to Low</option>
+        <option value="alphabetical_asc">Alphabetical: A-Z</option>
+        <option value="alphabetical_desc">Alphabetical: Z-A</option>
+      </select>
+    </div>
+
+    <div class="filter-section">
+      <h5 (click)="toggleOption('genre')">Genre</h5>
+      <div *ngIf="isGenreVisible">
+        <div *ngFor="let genre of genres">
+          <input
+            type="checkbox"
+            [value]="genre"
+            (change)="toggleGenreFilter(genre)"
+            [checked]="selectedGenres.includes(genre)"
+          />
+          {{ genre }}
+        </div>
+      </div>
+    </div>
+    
+
+    <div class="filter-section">
+      <h5 (click)="toggleOption('author')">Author</h5>
+      <div *ngIf="isAuthorVisible">
+        <div *ngFor="let author of filteredAuthors">
+          <input
+            type="checkbox"
+            [value]="author"
+            (change)="toggleAuthorFilter(author)"
+            [checked]="selectedAuthors.includes(author)"
+          />
+          {{ author }}
+        </div>
+      </div>
+    </div>
+
+    <div class="filter-section">
+      <h5 (click)="toggleOption('series')">Series</h5>
+      <div *ngIf="isSeriesVisible">
+        <div *ngFor="let series of filteredSeries">
+          <input
+            type="checkbox"
+            [value]="series"
+            (change)="toggleSeriesFilter(series)"
+            [checked]="selectedSeries.includes(series)"
+          />
+          {{ series }}
+        </div>
+      </div>
+    </div>
+
+    <div class="filter-section">
+      <h5>Price Range</h5>
+      <div class="price-range-container">
+        <div class="range-wrapper">
+          <input
+            type="range"
+            id="minPriceRange"
+            [(ngModel)]="priceRange.min"
+            [min]="minPrice"
+            [max]="priceRange.max"
+            [step]="1"
+            class="range-slider"
+            (input)="onRangeChange()"
+          />
+          <input
+            type="range"
+            id="maxPriceRange"
+            [(ngModel)]="priceRange.max"
+            [min]="priceRange.min"
+            [max]="maxPrice"
+            [step]="1"
+            class="range-slider"
+            (input)="onRangeChange()"
+          />
+        </div>
+
+        <div class="price-values">
+          <input
+            type="number"
+            [(ngModel)]="priceRange.min"
+            [min]="0"
+            [max]="priceRange.max"
+            class="range-input"
+            (input)="onMinPriceChange()"
+          />
+          <span>dt</span>
+
+          <input
+            type="number"
+            [(ngModel)]="priceRange.max"
+            [min]="priceRange.min"
+            [max]="1000"
+            class="range-input"
+            (input)="onMaxPriceChange()"
+          />
+          <span>dt</span>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" (click)="resetFilters()">Reset Filters</button>
+    </div>
+  </div>
+
+  <div class="product-list">
+    <h1>All Books</h1>
+    <div class="card-container" style="display: flex; flex-wrap: wrap; gap: 1rem;">
+      <div
+        *ngFor="let product of filteredProducts"
+        class="card"
+        style="width: 18rem;"
+        (click)="product?.book_id != null ? goToItemDetails(convertToNumber(product.book_id)) : null"
+      >
+        <img [src]="product?.image_url" class="card-img-top" [alt]="product?.title || 'Book Image'" height="450px" />
+        <div class="card-body">
+          <h5 class="card-title">{{ product?.title }}</h5>
+          <p class="card-text">{{ product?.author }}</p>
+          <p class="card-text">{{ product.price }} dt</p>
+          <button
+            class="btn btn-primary"
+            [disabled]="isBookOutOfStock(product)"
+            (click)="addToCart(product); $event.stopPropagation()"
+          >
+            {{ isBookOutOfStock(product) ? 'Out of Stock' : 'Add to Cart' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

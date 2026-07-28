@@ -1,0 +1,92 @@
+<div class="container">
+  <h2 class="text-center text-white bg-purple p-3">Admin Book Dashboard</h2>
+
+  <div class="text-center mb-3">
+    <button (click)="startAddBook()" class="btn btn-primary">Add Book</button>
+  </div>
+
+  <div class="book-form" *ngIf="showAddForm">
+    <h3>Add Book</h3>
+    <form [formGroup]="bookForm">
+      <input formControlName="title" placeholder="Title" class="form-control mb-2" />
+      <input formControlName="author" placeholder="Author" class="form-control mb-2" />
+      <input formControlName="genre" placeholder="Genre" class="form-control mb-2" />
+      <input formControlName="serie" placeholder="Serie" class="form-control mb-2" />
+      <input formControlName="image_url" placeholder="Image URL" class="form-control mb-2" />
+      <input formControlName="pages" type="number" placeholder="Pages" class="form-control mb-2" />
+      <input formControlName="copies" type="number" placeholder="Copies" class="form-control mb-2" />
+      <input formControlName="price" type="number" placeholder="Price" class="form-control mb-2" />
+
+      <div class="d-flex gap-2">
+        <button 
+          (click)="addBook()" 
+          class="btn btn-success" 
+          [disabled]="!bookForm.valid">
+          Submit
+        </button>
+        <button (click)="cancelForm()" class="btn btn-secondary">Cancel</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="book-form" *ngIf="showEditForm">
+    <h3>Edit Book</h3>
+    <form [formGroup]="editBookForm">
+      <input formControlName="title" placeholder="Title" class="form-control mb-2" />
+      <input formControlName="author" placeholder="Author" class="form-control mb-2" />
+      <input formControlName="genre" placeholder="Genre" class="form-control mb-2" />
+      <input formControlName="serie" placeholder="Serie" class="form-control mb-2" />
+      <input formControlName="image_url" placeholder="Image URL" class="form-control mb-2" />
+      <input formControlName="pages" type="number" placeholder="Pages" class="form-control mb-2" />
+      <input formControlName="copies" type="number" placeholder="Copies" class="form-control mb-2" />
+      <input formControlName="price" type="number" placeholder="Price" class="form-control mb-2" />
+
+      <div class="d-flex gap-2">
+        <button 
+          (click)="submitEditBook()" 
+          class="btn btn-success" 
+          [disabled]="!formHasChanged">
+          Submit
+        </button>
+        <button (click)="cancelForm()" class="btn btn-secondary">Cancel</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="book-list">
+    <table class="table table-bordered">
+      <thead class="thead-purple">
+        <tr>
+          <th>Title</th>
+          <th>Author</th>
+          <th>Genre</th>
+          <th>Serie</th>
+          <th>Image</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let book of displayedBooks">
+          <td>{{ book.title }}</td>
+          <td>{{ book.author }}</td>
+          <td>{{ book.genre }}</td>
+          <td>{{ book.serie }}</td>
+          <td>
+            <img [src]="book.image_url" alt="book image" class="img-thumbnail" width="50" />
+          </td>
+          <td>
+            <button (click)="startEditBook(book.book_id)" class="btn btn-info">Edit</button>
+            <button (click)="deleteBook(book.book_id)" class="btn btn-danger">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Pagination Controls -->
+    <div class="pagination-controls text-center">
+      <button (click)="previousPage()" [disabled]="currentPage === 1" class="btn btn-secondary">Previous</button>
+      <span class="mx-2">Page {{ currentPage }} of {{ totalPages }}</span>
+      <button (click)="nextPage()" [disabled]="currentPage === totalPages" class="btn btn-secondary">Next</button>
+    </div>
+  </div>
+</div>

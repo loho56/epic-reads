@@ -1,0 +1,58 @@
+.search-results {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.search-item {
+  display: flex;
+  align-items: center;
+  border: 2px solid #8a2be2; /* Purple border */
+  border-radius: 8px;
+  padding: 10px;
+  cursor: pointer;
+  transition: background-color 0.2s, box-shadow 0.3s;
+}
+
+.search-item:hover {
+  background-color: #f3e5ff; /* Light purple */
+  box-shadow: 0 4px 8px rgba(138, 43, 226, 0.3);
+}
+
+.book-image img {
+  max-width: 100px;
+  max-height: 150px;
+  border-radius: 4px;
+  border: 2px solid #8a2be2;
+}
+
+.book-details {
+  flex: 1;
+  margin-left: 15px;
+}
+
+.book-details h3 {
+  margin: 0 0 5px;
+  font-size: 18px;
+  color: #4b0082; /* Dark purple */
+}
+
+.book-details p {
+  margin: 0;
+  color: #6a0dad; /* Medium purple */
+}
+
+.add-to-cart button {
+  padding: 8px 12px;
+  background-color: #8a2be2; /* Main purple */
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.add-to-cart button:hover {
+  background-color: #6a0dad; /* Darker purple */
+  transform: scale(1.05);
+}

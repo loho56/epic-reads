@@ -1,0 +1,222 @@
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    background-color: #292929;
+  }
+  header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background-color: white;
+    padding: 10px 0;
+  }
+  
+  
+  .logo {
+    display: flex;
+    align-items: center;
+  }
+  
+  .logo img {
+    height: 60px; /* Increased logo size */
+    margin-right: 10px; /* Space between logo and text */
+  }
+  .logo a {
+    display: flex;
+    align-items: center;
+    text-decoration: none; /* Removes underline */
+  }
+  .site-name {
+    font-size: 24px;
+    font-weight: bold;
+    color: #8e44ad;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-family: 'Poppins', sans-serif;
+  }
+  
+  
+  .search-bar {
+    display: flex;
+    align-items: center;
+  }
+  
+  .search-icon {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: white;
+  }
+  
+  input[type="text"] {
+    padding: 5px 10px;
+    margin-left: 10px;
+    border: 1px solid #ccc;
+  }
+  
+  select {
+    padding: 5px 10px;
+    margin-left: 10px;
+  }
+  .search-bar select {
+    padding: 8px 12px;
+    border-radius: 6px;
+    background-color: #fff;
+    color: #333;
+    font-size: 14px;
+    cursor: pointer;
+    outline: none;
+    transition: all 0.3s ease;
+  }
+  
+  /* Style on hover and focus */
+  .search-bar select:hover,
+  .search-bar select:focus {
+    background-color: #f5f5f5;
+  }
+  
+  /* Remove default dropdown arrow and replace with custom */
+  .search-bar select {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none; /* Hides default arrow */
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%236a0dad' width='20' height='20'%3E%3Cpath d='M7 10l5 5 5-5H7z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 16px;
+    padding-right: 30px; /* Ensures space for the icon */
+  }
+  
+  /* Style for options */
+  .search-bar select option {
+    background: white;
+    color: #333;
+  }
+  
+  .cart-icon {
+    position: relative;
+    font-size: 24px;
+    color: #ffffff;
+    text-decoration: none;
+    margin-left: 1rem;
+  }
+  
+  .cart-icon i {
+    font-size: 24px;
+  }
+  
+  .cart-count {
+    position: absolute;
+    top: -5px;
+    right: -10px;
+    background: red;
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    border-radius: 50%;
+    padding: 2px 6px;
+  }
+.auth-buttons button {
+  padding: 10px 20px;
+  margin-left: 10px;
+  cursor: pointer;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  background-color: #292929;
+  color: white;
+  font-size: 14px;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.auth-buttons button:hover {
+  background-color: #555;
+  transform: scale(1.05);
+}
+
+.auth-buttons button:active {
+  background-color: #777;
+  transform: scale(1);
+}
+
+.auth-buttons button:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px #4a90e2;
+}
+
+.auth-buttons button.log-in, 
+.auth-buttons button.sign-up {
+  background-color: #4CAF50;
+}
+
+.auth-buttons button.log-in:hover,
+.auth-buttons button.sign-up:hover {
+  background-color: #45a049;
+}
+
+.auth-buttons button.log-in:active,
+.auth-buttons button.sign-up:active {
+  background-color: #398439;
+}
+
+.auth-buttons button.log-out {
+  background-color: #f44336;
+}
+
+.auth-buttons button.log-out:hover {
+  background-color: #e53935;
+}
+
+.auth-buttons button.log-out:active {
+  background-color: #d32f2f;
+}
+
+.auth-buttons button.cart {
+  background-color: #ff9800;
+}
+
+.auth-buttons button.cart:hover {
+  background-color: #fb8c00;
+}
+
+.auth-buttons button.cart:active {
+  background-color: #f57c00;
+}
+
+@media (max-width: 768px) {
+  .auth-buttons button {
+    padding: 8px 16px;
+    font-size: 12px;
+  }
+
+  .search-bar input[type="text"],
+  .search-bar select {
+    font-size: 14px;
+    padding: 6px;
+  }
+
+  .cart-icon i {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .auth-buttons {
+    display: flex;
+    flex-direction: column;
+    margin-top: 10px;
+  }
+
+  .auth-buttons button {
+    width: 100%;
+    margin: 5px 0;
+  }
+}

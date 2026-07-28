@@ -1,0 +1,146 @@
+.table tbody tr:nth-child(even) {
+  background-color: #e1bee7;
+}
+
+.table tbody tr:nth-child(odd) {
+  background-color: #d1c4e9;
+}
+
+.table tbody td {
+  border: 1px solid #6a1b9a;
+}
+
+.table thead th {
+  border: 1px solid #6a1b9a;
+}
+
+.btn[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.table {
+  border: 2px solid #6a1b9a;
+}
+
+.table thead {
+  background-color: #6a1b9a;
+  color: white;
+}
+
+.table tbody tr:nth-child(even) {
+  background-color: #f3e5f5;
+}
+
+.table tbody tr:nth-child(odd) {
+  background-color: #e1bee7;
+}
+
+.table-bordered th,
+.table-bordered td {
+  border: 1px solid #6a1b9a;
+}
+
+.btn[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.bg-purple {
+  background-color: #6a1b9a;
+  color: white;
+}
+
+.table {
+  border: 1px solid #6a1b9a;
+}
+
+.table thead {
+  background-color: #6a1b9a;
+  color: white;
+}
+
+.table tbody tr:nth-child(even) {
+  background-color: #f3e5f5;
+}
+
+.table tbody tr:nth-child(odd) {
+  background-color: #e1bee7;
+}
+
+.table-bordered th,
+.table-bordered td {
+  border: 1px solid #6a1b9a;
+}
+
+.btn-primary,
+.btn-success,
+.btn-warning,
+.btn-info,
+.btn-danger,
+.btn-secondary {
+  background-color: #6a1b9a;
+  border-color: #6a1b9a;
+  color: white;
+}
+
+.btn-primary:hover,
+.btn-success:hover,
+.btn-warning:hover,
+.btn-info:hover,
+.btn-danger:hover,
+.btn-secondary:hover {
+  background-color: #4a148c;
+  border-color: #4a148c;
+}
+
+.btn-primary {
+  margin-bottom: 20px;
+  font-weight: bold;
+}
+
+.form-control {
+  border: 1px solid #6a1b9a;
+  border-radius: 5px;
+  box-shadow: none;
+}
+
+.form-control:focus {
+  border-color: #4a148c;
+  box-shadow: 0 0 5px rgba(74, 20, 140, 0.5);
+}
+
+.book-form h3 {
+  color: #6a1b9a;
+  font-weight: bold;
+}
+
+.img-thumbnail {
+  border: 1px solid #6a1b9a;
+}
+
+.book-form {
+  background-color: #f3e5f5;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+}
+
+.book-form .btn {
+  margin-right: 10px;
+}
+
+.book-list td button {
+  margin-right: 5px;
+}
+
+.thead-purple th {
+  background-color: #6a1b9a;
+  color: white;
+}
+
+/* Pagination Controls */
+.pagination-controls {
+  margin-top: 20px;
+}

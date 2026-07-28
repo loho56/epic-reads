@@ -1,0 +1,21 @@
+<div *ngIf="users.length === 0">No users found</div>
+<table *ngIf="users.length > 0">
+  <thead>
+    <tr>
+      <th>User Name</th>
+      <th>Email</th>
+      <th>Role</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let user of users">
+      <td>{{ user.user_name }}</td>
+      <td>{{ user.email }}</td>
+      <td>{{ user.role }}</td>
+      <td>
+        <button (click)="deleteUser(user.user_name)">Delete</button>
+      </td>
+    </tr>
+  </tbody>
+</table>

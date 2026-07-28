@@ -1,0 +1,33 @@
+<header class="header">
+  <div class="logo">
+    <a routerLink="">
+      <img src="assets/logo.png" alt="Logo" />
+      <span class="site-name">EpicReads</span>
+    </a>
+  </div>
+
+  <div class="search-bar">
+    <button class="search-icon" (click)="performSearch()">
+      <i class="fas fa-search"></i>
+    </button>
+    <input type="text" placeholder="Search..." [(ngModel)]="searchQuery" />
+    <select [(ngModel)]="searchCriteria">
+      <option value="title">Title</option>
+      <option value="author">Author</option>
+      <option value="genre">Genre</option>
+    </select>
+  </div>
+
+  <div class="auth-buttons">
+    <a routerLink="/cart" class="cart-icon">
+      <i class="fas fa-shopping-cart"></i>
+      <span *ngIf="cartItemCount > 0" class="cart-count">{{ cartItemCount }}</span>
+    </a>
+    <button *ngIf="!isLoggedIn" (click)="goToLogin()">Log In</button>
+    <button *ngIf="!isLoggedIn" (click)="goToSignUp()">Sign Up</button>
+    <button *ngIf="isLoggedIn" (click)="goToAccount()">
+      {{ userRole === 'customer' ? 'My Account' : 'Dashboard' }}
+    </button>
+    <button *ngIf="isLoggedIn" (click)="logOut()">Log Out</button>
+  </div>
+</header>

@@ -1,0 +1,26 @@
+<div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+
+<div *ngIf="books.length > 0; else noBooks">
+  <h3>Books in Collection</h3>
+  <div class="card-container">
+    <div *ngFor="let book of books" class="card" (click)="goToItemDetails(book.book_id)">
+      <img [src]="book.image_url" class="card-img-top" alt="{{ book.title }}" />
+      <div class="card-body">
+        <h5 class="card-title">{{ book.title }}</h5>
+        <p class="card-text">{{ book.author }}</p>
+        <p class="card-text">${{ book.price }}</p>
+        <button
+          class="btn btn-primary"
+          [disabled]="isBookOutOfStock(book)"
+          (click)="addToCart(book); $event.stopPropagation()"
+        >
+          {{ isBookOutOfStock(book) ? 'Out of Stock' : 'Add to Cart' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-template #noBooks>
+  <p>No books found.</p>
+</ng-template>

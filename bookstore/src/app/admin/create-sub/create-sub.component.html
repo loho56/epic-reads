@@ -1,0 +1,30 @@
+<div class="signup-container">
+  <form class="form" (ngSubmit)="createSubAdmin()">
+    <label for="username">Username</label>
+    <input [(ngModel)]="username" name="username" id="username" type="text" placeholder="Enter username" required>
+
+    <label for="email">Email</label>
+    <input [(ngModel)]="email" name="email" id="email" type="email" placeholder="Enter email" required>
+
+    <label for="password">Password</label>
+    <div class="password-field">
+      <input [(ngModel)]="password" name="password" id="password" [type]="passwordVisible ? 'text' : 'password'" placeholder="Enter password" required>
+      <span (click)="togglePasswordVisibility()" class="toggle-icon">
+        <i [class]="passwordVisible ? 'fas fa-eye' : 'fas fa-eye-slash'"></i>
+      </span>
+    </div>
+
+    <label for="confirmPassword">Confirm Password</label>
+    <div class="password-field">
+      <input [(ngModel)]="confirmPassword" name="confirmPassword" id="confirmPassword" [type]="confirmPasswordVisible ? 'text' : 'password'" placeholder="Confirm password" required>
+      <span (click)="toggleConfirmPasswordVisibility()" class="toggle-icon">
+        <i [class]="confirmPasswordVisible ? 'fas fa-eye' : 'fas fa-eye-slash'"></i>
+      </span>
+    </div>
+
+    <button type="submit">Submit</button>
+
+    <p *ngIf="errorMessage" class="error-message">{{ errorMessage }}</p>
+    <p *ngIf="successMessage" class="success-message">{{ successMessage }}</p>
+  </form>
+</div>

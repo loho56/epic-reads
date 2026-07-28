@@ -1,0 +1,90 @@
+<div *ngIf="book" class="item-details">
+  <div class="book-image">
+    <img [src]="book.image_url" alt="{{ book.title }}" class="img-fluid">
+  </div>
+
+  <div class="book-info">
+    <h2>{{ book.title }}</h2>
+    <p><strong>Author:</strong> {{ book.author }}</p>
+    <p><strong>Genre:</strong> {{ book.genre }}</p>
+    <p><strong>Pages:</strong> {{ book.pages }}</p>
+    <p><strong>Serie:</strong> {{ book.serie }}</p>
+    <p><strong>Price:</strong> {{ book.price | currency }}</p>
+    <p><strong>Description:</strong> {{ book.description }}</p>
+    
+    <div class="book-action">
+      <button 
+        class="btn btn-primary" 
+        [disabled]="isBookOutOfStock(book)"
+        (click)="addToCart(book, false)">
+        {{ isBookOutOfStock(book) ? 'Out of Stock' : 'Add to Cart' }}
+      </button>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="collections.length > 0" class="other-books-section">
+  <h3>Collections</h3>
+  <div class="card-container">
+    <div *ngFor="let collection of collections" class="card" (click)="viewBooks(collection)">
+      <img [src]="collection.image_url" class="card-img-top-col" alt="{{ collection.collection_name }}" height="250px">
+      <div class="card-body">
+        <h5 class="card-title">{{ collection.collection_name }}</h5>
+          <p class="card-text">Price: {{ collection.price }} dt</p>
+          <button 
+            class="btn btn-primary" 
+            [disabled]="isCollectionOutOfStock(collection)"
+            (click)="addToCart(collection, true); $event.stopPropagation()">
+            {{ isCollectionOutOfStock(collection) ? 'Out of Stock' : 'Add to Cart' }}
+          </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="otherBooksInSeries.length > 0" class="other-books-section">
+  <h3>Other Books in this Series</h3>
+  <div class="card-container">
+    <div *ngFor="let product of otherBooksInSeries" class="card" (click)="goToItemDetails(product.book_id)">
+      <img [src]="product.image_url" class="card-img-top" alt="{{ product.title }}">
+      <div class="card-body">
+        <h5 class="card-title">{{ product.title }}</h5>
+        <p><strong>Author:</strong> {{ product.author }}</p>
+        <p><strong>Price:</strong> {{ product.price | currency }}</p>
+        <button 
+          class="btn btn-primary" 
+          [disabled]="isBookOutOfStock(product)"
+          (click)="addToCart(product, false); $event.stopPropagation()">
+          {{ isBookOutOfStock(product) ? 'Out of Stock' : 'Add to Cart' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="otherBooksInGenre.length > 0" class="other-books-section">
+  <h3>Other Books in this Genre</h3>
+  <div class="card-container">
+    <div *ngFor="let product of otherBooksInGenre" class="card" (click)="goToItemDetails(product.book_id)">
+      <img [src]="product.image_url" class="card-img-top" alt="{{ product.title }}">
+      <div class="card-body">
+        <h5 class="card-title">{{ product.title }}</h5>
+        <p><strong>Author:</strong> {{ product.author }}</p>
+        <p><strong>Price:</strong> {{ product.price | currency }}</p>
+        <button 
+          class="btn btn-primary" 
+          [disabled]="isBookOutOfStock(product)"
+          (click)="addToCart(product, false); $event.stopPropagation()">
+          {{ isBookOutOfStock(product) ? 'Out of Stock' : 'Add to Cart' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="!book && !errorMessage" class="loading">
+  <p>Loading book details...</p>
+</div>
+<div *ngIf="errorMessage" class="error">
+  <p>{{ errorMessage }}</p>
+</div>
